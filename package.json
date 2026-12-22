@@ -1,0 +1,12 @@
+{
+  "name": "axolittle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "engine": "sh tools/build-wasm.sh",
+    "build": "node tools/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axolittle: draw something and it comes alive</title>
+<meta name="description" content="Draw something. A tiny AI learns to grow it from one cell, in your browser tab. Cut it and it heals.">
+<meta property="og:title" content="Draw something. It comes alive.">
+<meta property="og:description" content="A tiny AI learns to grow your drawing from one cell, in your browser tab. Cut it and it heals.">
+<meta property="og:image" content="https://ayazai.github.io/axolittle/media/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9e3dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cg fill='%23ef3f74'%3E%3Ccircle cx='1' cy='2' r='.9'/%3E%3Ccircle cx='7' cy='2' r='.9'/%3E%3Ccircle cx='1' cy='4.4' r='.9'/%3E%3Ccircle cx='7' cy='4.4' r='.9'/%3E%3C/g%3E%3Ccircle cx='4' cy='4' r='2.7' fill='%23ff9db8'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="mark" href="./" aria-label="Axolittle, home"><!--MARK--></a>
+    <a class="gh" href="https://github.com/AyazAI/axolittle">Source on GitHub</a>
+  </header>
+
+  <section class="words">
+    <h1>Draw something.<br>It comes alive.</h1>
+    <p class="lead">A tiny AI learns to grow your drawing from a single cell, right here in this tab. Then cut it, and watch it heal.</p>
+  </section>
+
+  <section class="tank">
+    <canvas id="tank" width="768" height="768" aria-label="The creature. Drag across it to cut it."></canvas>
+    <p id="hint" role="status"></p>
+  </section>
+
+  <section class="panel">
+    <div data-mode="alive">
+      <button class="primary" id="draw">Draw your own</button>
+      <div class="row">
+        <button id="half">Cut in half</button>
+        <button id="regrow">Regrow from one cell</button>
+      </div>
+      <div class="row">
+        <button id="share">Copy link</button>
+        <button id="clip">Save video</button>
+        <button id="more" hidden>Train more</button>
+      </div>
+      <div class="zoo"><span>Or meet</span><span id="zoo"></span></div>
+    </div>
+
+    <div data-mode="draw" hidden>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+      <div class="row">
+        <label class="size">Brush <input type="range" id="size" min="1" max="7" step="0.5" value="3"></label>
+        <button id="erase" aria-pressed="false">Eraser</button>
+        <button id="undo">Undo</button>
+        <button id="clear">Clear</button>
+      </div>
+      <div class="row">
+        <label class="size">Or start from an emoji <input type="text" id="emoji" maxlength="8" placeholder="🐙" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <button class="primary" id="grow">Bring it to life</button>
+        <button id="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div data-mode="train" hidden>
+      <div class="learning">
+        <canvas id="goal" width="128" height="128" aria-label="Your drawing"></canvas>
+        <div>
+          <p id="stage">Learning your drawing</p>
+          <progress id="bar" max="1" value="0"></progress>
+          <p id="eta" class="small"></p>
+        </div>
+      </div>
+      <button id="stop">Stop here and keep it</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Nobody tells the cells what to draw</h2>
+    <p>Each dot is a cell. It sees only the cells touching it, and every cell runs the same tiny neural network of 3,904 numbers. There is no picture stored anywhere and no cell in charge. The shape appears because each cell learned what to become from its neighbours. That is also why it heals: the cells next to a wound notice, and rebuild.</p>
+    <p>Training runs on your own device. Your drawing is never uploaded. When you copy a link, the whole network travels inside it, one character per number.</p>
+    <p class="small">Built on the idea in <a href="https://distill.pub/2020/growing-ca/">Growing Neural Cellular Automata</a> (Mordvintsev et al., 2020). MIT licensed.</p>
+  </section>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>
